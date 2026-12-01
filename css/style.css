@@ -666,9 +666,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Books */
 .book-card{display:flex;gap:18px;align-items:center;}
-.book-cover{width:92px;aspect-ratio:3/4;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;
+.book-cover{width:110px;aspect-ratio:3/4;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;
   font-size:2rem;background:linear-gradient(135deg,var(--gold-500),var(--gold-400));box-shadow:var(--shadow-md);}
 .book-card h3{margin-bottom:4px;}
+.book-cover.has-img{aspect-ratio:auto;background:none;width:110px;}
+.book-cover img{width:100%;height:auto;border-radius:8px;display:block;}
+.book-card p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+#books{scroll-margin-top:110px;}
 
 /* Program detail rows */
 .program-block{padding:40px 0;border-top:1px solid var(--line);}

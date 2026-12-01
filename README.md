@@ -16,7 +16,6 @@ so it deploys anywhere instantly.
 - [ ] Service area wording (`contact.serviceArea`)
 - [ ] Reach figures (20 schools / 3,200 students in 2026) — reporting dates, unique-student counting, whether 2026 is complete
 - [ ] Money Makers in Training — time, location, grade levels, capacity per date; updated flyer with all six December dates
-- [ ] Book cover images (Tiny Penny, Mighty Nickel; Where Is My Money?)
 - [ ] Classroom photo permissions (About page) and first classroom stories (Resources)
 - [ ] Support type for each supporter (Get Involved)
 - [ ] Confirm ongoing instruction vs. 30–90 minute modules (Programs)
