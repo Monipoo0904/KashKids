@@ -251,6 +251,19 @@ section{position:relative;}
 }
 .partner-strip .track img:hover{opacity:1;transform:scale(1.06);}
 @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+/* Reviews marquee (Stories & Resources) — runs left to right */
+.review-marquee{overflow:hidden;padding:8px 0 16px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.review-track{display:flex;gap:20px;width:max-content;animation:scroll-right 40s linear infinite;}
+.review-marquee:hover .review-track,.review-marquee:focus-within .review-track{animation-play-state:paused;}
+.review-slide{width:340px;flex:none;margin:0;display:flex;flex-direction:column;}
+.review-slide .testi-quote{flex:1;}
+@keyframes scroll-right{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+@media (prefers-reduced-motion:reduce){
+  .review-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;}
+  .review-track{animation:none;}
+}
+.testi-stars .off{color:var(--line);}
 
 /* ---------- Photo gallery ---------- */
 .photo-card{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-sm);}
@@ -577,6 +590,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background:#fff;color:var(--navy-900);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
   padding:28px;max-width:400px;margin:0 auto;position:relative;
 }
+/* Hero: next three events under the money plan */
+.hero-events{max-width:400px;margin:18px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius-md);padding:14px;backdrop-filter:blur(6px);}
+.hero-events[hidden]{display:none;}
+.hero-events-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px;
+  font:700 .78rem/1 var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:#fff;}
+.hero-events-head a{color:var(--green-400);text-transform:none;letter-spacing:0;font-size:.85rem;text-decoration:none;}
+.hero-events-head a:hover{text-decoration:underline;}
+.hero-events-list{display:grid;gap:8px;}
+.hero-event{display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy-900);border-radius:12px;padding:10px 12px;
+  text-decoration:none;transition:transform .15s,box-shadow .15s;}
+.hero-event:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.hero-event-date{flex:none;width:44px;text-align:center;background:var(--green-100);color:var(--green-700);border-radius:10px;
+  padding:5px 0;font:700 .68rem/1.1 var(--font-head);text-transform:uppercase;}
+.hero-event-date b{display:block;font-size:1.15rem;}
+.hero-event-text{flex:1;min-width:0;display:flex;flex-direction:column;}
+.hero-event-text b{font-family:var(--font-head);font-size:.9rem;line-height:1.25;}
+.hero-event-text small{font-size:.78rem;color:var(--ink-soft);}
+.hero-event-go{color:var(--navy-700);font-weight:700;}
 .plan-card .plan-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);}
 .plan-card .plan-total{font-family:var(--font-head);font-size:3rem;font-weight:800;color:var(--green-700);line-height:1;margin:4px 0 18px;}
 .plan-bar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-bottom:14px;}

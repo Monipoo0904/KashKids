@@ -196,9 +196,26 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       ${e.link ? `<a href="${esc(e.link)}" class="btn btn-ghost btn-sm"${linkTarget(e.link)}>Details</a>` : ''}
     </div>`;
+  // Compact one-line event row (used in the homepage hero).
+  const eventRow = (e) => {
+    const dt = parseDate(e.date);
+    const meta = [dt.toLocaleDateString('en-US', { weekday: 'short' }), e.time, e.location].filter(Boolean).map(esc).join(' · ');
+    return `
+    <a class="hero-event" href="${esc(e.link || 'index.html#calendar')}"${linkTarget(e.link || '')}>
+      <span class="hero-event-date"><b>${dt.getDate()}</b>${esc(dt.toLocaleDateString('en-US', { month: 'short' }))}</span>
+      <span class="hero-event-text"><b>${esc(e.title)}</b><small>${meta}</small></span>
+      <span class="hero-event-go" aria-hidden="true">→</span>
+    </a>`;
+  };
   document.querySelectorAll('[data-events]').forEach(wrap => {
     const which = wrap.dataset.events === 'past' ? past : upcoming;
     const limit = parseInt(wrap.dataset.limit, 10) || which.length;
+    if ('compact' in wrap.dataset) {
+      const block = wrap.closest('.hero-events') || wrap;
+      block.hidden = upcoming.length === 0;
+      wrap.innerHTML = upcoming.slice(0, limit).map(eventRow).join('');
+      return;
+    }
     wrap.innerHTML = which.slice(0, limit).map(eventCard).join('') ||
       `<p class="empty-note">${wrap.dataset.events === 'past' ? 'Past events will appear here.' : 'New events are announced here and on our parent email list.'}</p>`;
     if (wrap.dataset.events === 'past') (wrap.closest('[data-past-block]') || wrap).hidden = past.length === 0;
@@ -340,9 +357,27 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (section) section.hidden = true;
       return;
     }
+    const stars = (r) => {
+      const n = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0)));
+      return n ? `<div class="testi-stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></div>` : '';
+    };
+    if ('reviewsMarquee' in wrap.dataset) {
+      // Scrolling row of reviews, moving left to right. The list is doubled for a seamless loop;
+      // the copy is hidden from screen readers. Pauses on hover/focus; static if reduced motion.
+      const card = (r, hidden) => `
+        <figure class="card testi-card review-slide"${hidden ? ' aria-hidden="true"' : ''}>
+          ${stars(r)}
+          <blockquote class="testi-quote">“${esc(r.quote)}”</blockquote>
+          <figcaption class="testi-person"><div class="who"><b>${esc(r.name)}</b>
+            ${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1"' : ''}>Read on Google</a>` : '<span>Google review</span>'}</div></figcaption>
+        </figure>`;
+      const secs = Math.max(30, reviews.length * 9);
+      wrap.innerHTML = `<div class="review-track" style="animation-duration:${secs}s">${reviews.map(r => card(r)).join('')}${reviews.map(r => card(r, true)).join('')}</div>`;
+      return;
+    }
     wrap.innerHTML = reviews.map(r => `
       <figure class="card testi-card">
-        ${r.rating ? `<div class="testi-stars" aria-label="${esc(r.rating)} out of 5 stars">${'★'.repeat(r.rating)}</div>` : ''}
+        ${stars(r)}
         <blockquote class="testi-quote">“${esc(r.quote)}”</blockquote>
         <figcaption class="testi-person">
           <div class="who"><b>${esc(r.name)}</b>
