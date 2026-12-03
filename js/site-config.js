@@ -92,7 +92,7 @@ window.KK = {
     { date: '2026-12-16', title: 'Table Talk Luncheon at Sandalwood High School', type: 'Money Makers in Training',
       location: 'Sandalwood High School', time: '10:00 – 11:00 AM', link: 'money-makers.html#sessions' },
     { date: '2026-12-19', title: "Book Signing at St. John's Knit Store", type: 'Book Signing',
-      location: "St. John's Knit Store", time: '11:00 AM – 4:00 PM', link: 'programs.html#books' },
+      location: "St. John's Knit Store, 2700 State Road 16, Suite 902, St. Augustine, FL 32092", time: '11:00 AM – 4:00 PM', link: 'programs.html#books' },
     { date: '2026-12-17', title: 'Table Talk Luncheon at Sandalwood High School', type: 'Money Makers in Training',
       location: 'Sandalwood High School', time: '10:00 – 11:00 AM', link: 'money-makers.html#sessions' },
     // { date: '2026-11-08', title: 'Family Money Night', type: 'Family',
