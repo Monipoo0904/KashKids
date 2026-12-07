@@ -21,6 +21,9 @@ window.KK = {
     zeffy: 'https://www.zeffy.com/en-US/donation-form/sponsor-a-child-change-a-life-4',  // Zeffy public donation form link
     zeffyEmbed: 'https://www.zeffy.com/embed/donation-form/sponsor-a-child-change-a-life-4',  // Zeffy embed link (shows the form on the Donate page)
     sponsorshipSheet: 'https://form.jotform.com/262508545876065',  // Money Makers in Training Business Partner Interest Form (Jotform)
+    partnershipForm: 'https://form.jotform.com/262508545876065',  // "Talk With Us About Partnering" on Get Involved (same Business Partner Interest Form)
+    bondingBooklet: 'assets/flyers/kash-kids-bonding-activities-booklet.pdf',  // "Financial Literacy for Business: Bonding Activities" booklet (employee volunteer kits), from Twyla
+    kitBuildingVideo: '',  // YouTube link for "Watch a kit-building event" on Get Involved. Twyla is sending it; hidden until filled in.
     googleReviews: 'https://ph.search.yahoo.com/search?fr=mcafee&type=E210PH1641G91998&p=kash+kids',     // Google business profile / review link shared by Twyla
   },
 
@@ -44,6 +47,7 @@ window.KK = {
     email: 'info@kashkids.org',
     phone: '(866) 877-4635',  // approved public phone number
     location: 'Jacksonville, Florida',
+    address: '4720 Salisbury Drive, Jacksonville, FL 32256',  // Mailing address on the Contact page (from Twyla, Dec 2026)
     serviceArea: '',       // e.g. 'Schools and community organizations in Northeast Florida'
   },
 
@@ -69,6 +73,8 @@ window.KK = {
              'interest' → shows Join the Interest List (no sessions needed)  */
   mmit: {
     status: 'open',
+    // Optional `name` on a session (e.g. name: 'Session 1') shows that name in the
+    // "Preferred session" dropdown instead of the date. Twyla is sending the names.
     // From the Bridgepoint CD / Kash Kids flyer (Drive folder). Field trip
     // coordinated with DCPS and home schools. Add time, location, grades,
     // capacity and spotsLeft once confirmed.

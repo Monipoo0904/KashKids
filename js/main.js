@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('select[data-mmit-session-select]').forEach(sel => {
     sel.innerHTML = '<option value="">Choose a session</option>' + sessions.map(s =>
-      `<option value="${esc(s.id || s.date)}">${esc(formatDate(s.date))}${s.location ? ' — ' + esc(s.location) : ''}</option>`
+      `<option value="${esc(s.id || s.date)}">${esc(s.name || formatDate(s.date))}${s.location ? ' — ' + esc(s.location) : ''}</option>`
     ).join('');
     sel.required = mmitOpen;
   });
