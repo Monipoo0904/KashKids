@@ -42,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';
+    } else if (a.getAttribute('href')) {
+      // No link configured: keep the element's own href as a fallback (e.g. Donate → donate.html).
     } else if (preview) {
       a.removeAttribute('href');
       a.classList.add('is-pending-link');
@@ -53,15 +55,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Contact details */
   const contact = KK.contact || {};
+  // `email` may be one address or a list; the first is the main inbox.
+  const emails = [].concat(contact.email || []).filter(Boolean);
+  const mainEmail = emails[0] || '';
   document.querySelectorAll('[data-contact]').forEach(el => {
     const key = el.dataset.contact;
-    const val = contact[key];
+    const val = key === 'email' ? (emails.length ? emails : '') : contact[key];
     if (!val) {
       if (preview) el.innerHTML = `<span class="pending">Needs approval: ${esc(key)}</span>`;
       else (el.closest('[data-contact-row]') || el).hidden = true;
       return;
     }
-    if (key === 'email') el.innerHTML = `<a href="mailto:${esc(val)}">${esc(val)}</a>`;
+    if (key === 'email') el.innerHTML = emails.map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>');
     else if (key === 'phone') el.innerHTML = `<a href="tel:${esc(val.replace(/[^\d+]/g, ''))}">${esc(val)}</a>`;
     else el.textContent = val;
   });
@@ -82,28 +87,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const m = String(url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
     return m ? m[1] : (/^[\w-]{11}$/.test(url || '') ? url : '');
   };
+  const youtubeEmbedUrl = (url) => {
+    const clean = String(url || '').trim();
+    if (!clean) return '';
+
+    const directId = youtubeId(clean);
+    if (directId) return `https://www.youtube-nocookie.com/embed/${directId}?autoplay=1&cc_load_policy=1&rel=0`;
+
+    const playlistMatch = clean.match(/[?&]list=([^&]+)/);
+    if (playlistMatch) return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistMatch[1])}&autoplay=1&cc_load_policy=1&rel=0`;
+
+    const searchMatch = clean.match(/[?&]search_query=([^&]+)/);
+    if (searchMatch) return `https://www.youtube-nocookie.com/embed/videoseries?listType=search&list=${encodeURIComponent(decodeURIComponent(searchMatch[1]).replace(/\+/g, ' '))}&autoplay=1&cc_load_policy=1&rel=0`;
+
+    return '';
+  };
   document.querySelectorAll('[data-video]').forEach(el => {
-    const id = youtubeId((KK.videos || {})[el.dataset.video]);
+    const url = (KK.videos || {})[el.dataset.video];
+    const id = youtubeId(url);
+    const embedUrl = youtubeEmbedUrl(url);
     const title = el.dataset.title || 'Kash Kids video';
-    if (!id) {
+    // YouTube Shorts are vertical — use a 9:16 frame so they aren't letterboxed.
+    el.classList.toggle('is-short', /youtube\.com\/shorts\//i.test(String(url || '')));
+    if (!embedUrl) {
       if (preview) el.innerHTML = `<div class="video-empty"><span class="pending">Needs video link: ${esc(title)}</span></div>`;
       else (el.closest('[data-video-block]') || el).hidden = true;
       return;
     }
+    const poster = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : 'https://i.ytimg.com/vi/ScMzIvxBSi4/hqdefault.jpg';
     el.innerHTML = `
       <button type="button" class="video-poster" aria-label="Play video: ${esc(title)}">
-        <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+        <img src="${poster}" alt="" loading="lazy">
         <span class="video-play" aria-hidden="true"></span>
       </button>`;
     el.querySelector('button').addEventListener('click', () => {
-      el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1&rel=0"
+      el.innerHTML = `<iframe src="${embedUrl}"
         title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     });
   });
 
   /* Money Makers in Training status */
   const mmit = KK.mmit || {};
-  const sessions = (mmit.sessions || []).filter(s => s.spotsLeft === undefined || s.spotsLeft > 0);
+  const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const allSessions = (mmit.sessions || []).filter(s => s.date);
+  // Only future (or today's) sessions with open spots can be registered for.
+  const sessions = allSessions.filter(s =>
+    parseDate(s.date) >= startOfToday() && (s.spotsLeft === undefined || s.spotsLeft > 0));
   const mmitOpen = mmit.status === 'open' && sessions.length > 0;
   document.querySelectorAll('[data-mmit-label]').forEach(el => {
     el.textContent = mmitOpen ? 'School registration is open' : 'Join the interest list for upcoming sessions';
@@ -130,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('select[data-mmit-session-select]').forEach(sel => {
     sel.innerHTML = '<option value="">Choose a session</option>' + sessions.map(s =>
-      `<option value="${esc(s.id || s.date)}">${esc(formatDate(s.date))}${s.location ? ' — ' + esc(s.location) : ''}</option>`
+      `<option value="${esc(s.id || s.date)}">${esc(s.name || formatDate(s.date))}${s.location ? ' — ' + esc(s.location) : ''}</option>`
     ).join('');
     sel.required = mmitOpen;
   });
@@ -142,10 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const dt = parseDate(d);
     return `<span class="num">${dt.getDate()}</span><span class="mon">${dt.toLocaleDateString('en-US', { month: 'short' })}</span>`;
   }
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const events = (KK.events || []).slice().sort((a, b) => parseDate(a.date) - parseDate(b.date));
+  const today = startOfToday();
+  // Money Makers in Training sessions are listed as events automatically.
+  const mmitEvents = allSessions.map(s => ({
+    date: s.date, title: 'Money Makers in Training', type: 'Field Trip',
+    time: s.time, location: s.location, link: 'money-makers.html#sessions',
+  }));
+  // Every event gets a working Details link: its own link, or the events list.
+  const events = [...(KK.events || []).filter(e => e.date).map(e => ({ ...e, link: e.link || 'resources.html#events' })), ...mmitEvents]
+    .sort((a, b) => parseDate(a.date) - parseDate(b.date));
   const upcoming = events.filter(e => parseDate(e.date) >= today);
   const past = events.filter(e => parseDate(e.date) < today).reverse();
+  const linkTarget = (url) => /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '';
   const eventCard = (e) => `
     <div class="event-card">
       <div class="event-date">${dateBadge(e.date)}</div>
@@ -157,15 +194,159 @@ document.addEventListener('DOMContentLoaded', () => {
           ${e.time ? `<span>🕘 ${esc(e.time)}</span>` : ''}
         </div>
       </div>
-      ${e.link ? `<a href="${esc(e.link)}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Details</a>` : ''}
+      ${e.link ? `<a href="${esc(e.link)}" class="btn btn-ghost btn-sm"${linkTarget(e.link)}>Details</a>` : ''}
     </div>`;
+  // Compact one-line event row (used in the homepage hero).
+  const eventRow = (e) => {
+    const dt = parseDate(e.date);
+    const meta = [dt.toLocaleDateString('en-US', { weekday: 'short' }), e.time, e.location].filter(Boolean).map(esc).join(' · ');
+    return `
+    <a class="hero-event" href="${esc(e.link || 'index.html#calendar')}"${linkTarget(e.link || '')}>
+      <span class="hero-event-date"><b>${dt.getDate()}</b>${esc(dt.toLocaleDateString('en-US', { month: 'short' }))}</span>
+      <span class="hero-event-text"><b>${esc(e.title)}</b><small>${meta}</small></span>
+      <span class="hero-event-go" aria-hidden="true">→</span>
+    </a>`;
+  };
   document.querySelectorAll('[data-events]').forEach(wrap => {
     const which = wrap.dataset.events === 'past' ? past : upcoming;
     const limit = parseInt(wrap.dataset.limit, 10) || which.length;
+    if ('compact' in wrap.dataset) {
+      const block = wrap.closest('.hero-events') || wrap;
+      block.hidden = upcoming.length === 0;
+      wrap.innerHTML = upcoming.slice(0, limit).map(eventRow).join('');
+      return;
+    }
     wrap.innerHTML = which.slice(0, limit).map(eventCard).join('') ||
       `<p class="empty-note">${wrap.dataset.events === 'past' ? 'Past events will appear here.' : 'New events are announced here and on our parent email list.'}</p>`;
     if (wrap.dataset.events === 'past') (wrap.closest('[data-past-block]') || wrap).hidden = past.length === 0;
   });
+
+  /* Homepage monthly event calendar — always opens on the current month and
+     re-renders itself at midnight so "today" stays correct. */
+  const calendarEvents = events;
+
+  const renderCalendar = (wrap, offset) => {
+    const now = startOfToday();
+    const selected = wrap.dataset.selected || '';
+    const start = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+    const startsOn = start.getDay();
+    const daysInMonth = end.getDate();
+    const isThisMonth = start.getFullYear() === now.getFullYear() && start.getMonth() === now.getMonth();
+
+    const monthEvents = calendarEvents.filter(e => {
+      const dt = parseDate(e.date);
+      return dt.getFullYear() === start.getFullYear() && dt.getMonth() === start.getMonth();
+    });
+
+    const byDay = new Map();
+    monthEvents.forEach(e => {
+      const day = parseDate(e.date).getDate();
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push(e);
+    });
+
+    const monthName = start.toLocaleDateString('en-US', { month: 'long' });
+    const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const cells = [];
+    for (let i = 0; i < startsOn; i += 1) cells.push('<div class="calendar-day is-empty" aria-hidden="true"></div>');
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const dayEvents = byDay.get(day) || [];
+      const isToday = isThisMonth && day === now.getDate();
+      const isPast = new Date(start.getFullYear(), start.getMonth(), day) < now;
+      const cls = ['calendar-day', dayEvents.length && 'has-event', isToday && 'is-today', isPast && 'is-past'].filter(Boolean).join(' ');
+      const label = `${monthName} ${day}${isToday ? ', today' : ''}${dayEvents.length ? `: ${dayEvents.map(e => e.title).join(', ')}` : ''}`;
+      const iso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dot = dayEvents.length ? '<span class="dot" aria-hidden="true"></span>' : '';
+      const current = isToday ? ' aria-current="date"' : '';
+      if (dayEvents.length) {
+        // Event days are buttons: click to see that day's lineup below the grid.
+        const isSelected = selected === iso;
+        cells.push(`<button type="button" class="${cls}${isSelected ? ' is-selected' : ''}" data-calendar-date="${iso}" aria-pressed="${isSelected}" aria-label="${esc(label)}. Show events" title="${esc(label)}"${current}>${day}${dot}</button>`);
+      } else {
+        cells.push(`<div class="${cls}" aria-label="${esc(label)}"${current}>${day}</div>`);
+      }
+    }
+
+    // Below the grid: the selected day's lineup, or else just the next upcoming event.
+    const dayLineup = selected ? calendarEvents.filter(e => e.date === selected) : [];
+    const next = calendarEvents.find(e => parseDate(e.date) >= now);
+    let listMarkup;
+    if (dayLineup.length) {
+      listMarkup = `
+        <div class="calendar-list-head">
+          <p class="calendar-next-label">${esc(formatDate(selected))} · ${dayLineup.length} event${dayLineup.length > 1 ? 's' : ''}</p>
+          <button type="button" class="calendar-clear" data-calendar-clear>${next ? 'Back to next up' : 'Close'}</button>
+        </div>
+        ${dayLineup.map(eventCard).join('')}`;
+    } else if (next) {
+      listMarkup = `<p class="calendar-next-label">Next up</p>${eventCard(next)}<p class="calendar-hint">Tap a highlighted date to see its events.</p>`;
+    } else {
+      listMarkup = '<p class="empty-note">New events are announced here and on our parent email list.</p>';
+    }
+
+    wrap.innerHTML = `
+      <div class="calendar-head">
+        <div class="calendar-nav-group">
+          <button type="button" class="calendar-nav" data-calendar-nav="-1" aria-label="Show previous month">←</button>
+          <button type="button" class="calendar-today" data-calendar-today>Today</button>
+        </div>
+        <h3 class="calendar-month" aria-live="polite">${esc(start.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))}</h3>
+        <button type="button" class="calendar-nav" data-calendar-nav="1" aria-label="Show next month">→</button>
+      </div>
+      <span class="calendar-key"><span class="key-swatch key-event"></span> Event <span class="key-swatch key-today"></span> Today, ${esc(now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}</span>
+      <div class="calendar-grid">
+        ${dow.map(d => `<div class="calendar-dow">${d}</div>`).join('')}
+        ${cells.join('')}
+      </div>
+      <div class="calendar-list" aria-live="polite">${listMarkup}</div>`;
+  };
+
+  const calendars = [...document.querySelectorAll('[data-events-calendar]')];
+  calendars.forEach(wrap => {
+    let offset = parseInt(wrap.dataset.monthOffset || '0', 10) || 0;
+    renderCalendar(wrap, offset);
+
+    wrap.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-calendar-date]');
+      if (dayBtn) {
+        const iso = dayBtn.dataset.calendarDate;
+        // Clicking the selected date again closes its lineup.
+        wrap.dataset.selected = wrap.dataset.selected === iso ? '' : iso;
+        renderCalendar(wrap, offset);
+        const again = wrap.querySelector(`[data-calendar-date="${iso}"]`);
+        if (again) again.focus();
+        return;
+      }
+      if (e.target.closest('[data-calendar-clear]')) {
+        const iso = wrap.dataset.selected;
+        wrap.dataset.selected = '';
+        renderCalendar(wrap, offset);
+        const back = wrap.querySelector(`[data-calendar-date="${iso}"]`);
+        if (back) back.focus();
+        return;
+      }
+      const todayBtn = e.target.closest('[data-calendar-today]');
+      const btn = e.target.closest('[data-calendar-nav]');
+      if (!todayBtn && !btn) return;
+      offset = todayBtn ? 0 : offset + (parseInt(btn.dataset.calendarNav || '0', 10) || 0);
+      wrap.dataset.monthOffset = String(offset);
+      wrap.dataset.selected = '';
+      renderCalendar(wrap, offset);
+    });
+  });
+
+  // Keep "today" current if the page stays open past midnight.
+  if (calendars.length) {
+    const scheduleMidnight = () => {
+      const next = startOfToday(); next.setDate(next.getDate() + 1);
+      setTimeout(() => {
+        calendars.forEach(wrap => renderCalendar(wrap, parseInt(wrap.dataset.monthOffset || '0', 10) || 0));
+        scheduleMidnight();
+      }, next - new Date() + 1000);
+    };
+    scheduleMidnight();
+  }
 
   /* Community reviews from Google */
   const reviews = KK.reviews || [];
@@ -176,9 +357,27 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (section) section.hidden = true;
       return;
     }
+    const stars = (r) => {
+      const n = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0)));
+      return n ? `<div class="testi-stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></div>` : '';
+    };
+    if ('reviewsMarquee' in wrap.dataset) {
+      // Scrolling row of reviews, moving left to right. The list is doubled for a seamless loop;
+      // the copy is hidden from screen readers. Pauses on hover/focus; static if reduced motion.
+      const card = (r, hidden) => `
+        <figure class="card testi-card review-slide"${hidden ? ' aria-hidden="true"' : ''}>
+          ${stars(r)}
+          <blockquote class="testi-quote">“${esc(r.quote)}”</blockquote>
+          <figcaption class="testi-person"><div class="who"><b>${esc(r.name)}</b>
+            ${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1"' : ''}>Read on Google</a>` : '<span>Google review</span>'}</div></figcaption>
+        </figure>`;
+      const secs = Math.max(30, reviews.length * 9);
+      wrap.innerHTML = `<div class="review-track" style="animation-duration:${secs}s">${reviews.map(r => card(r)).join('')}${reviews.map(r => card(r, true)).join('')}</div>`;
+      return;
+    }
     wrap.innerHTML = reviews.map(r => `
       <figure class="card testi-card">
-        ${r.rating ? `<div class="testi-stars" aria-label="${esc(r.rating)} out of 5 stars">${'★'.repeat(r.rating)}</div>` : ''}
+        ${stars(r)}
         <blockquote class="testi-quote">“${esc(r.quote)}”</blockquote>
         <figcaption class="testi-person">
           <div class="who"><b>${esc(r.name)}</b>
@@ -206,9 +405,15 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Zeffy embed */
   document.querySelectorAll('[data-zeffy]').forEach(wrap => {
     const src = (KK.links || {}).zeffyEmbed;
-    if (src) wrap.innerHTML = `<iframe src="${esc(src)}" title="Donate to Kash Kids with Zeffy" allowpaymentrequest loading="lazy"></iframe>`;
+    if (src) wrap.innerHTML = `<iframe src="${esc(src)}" title="Donate to Kash Kids with Zeffy" allowpaymentrequest></iframe>`;
     else wrap.hidden = true;
   });
+  // On the Donate page, go straight to the form (even without #give in the link).
+  const giveSection = document.getElementById('give');
+  if (giveSection && !location.hash) {
+    giveSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+    history.replaceState(null, '', '#give');
+  }
 
   /* Forms: <form data-form="schoolInquiry" data-success="#id">. Posts to the endpoint in site-config. */
   document.querySelectorAll('form[data-form]').forEach(form => {
@@ -221,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (preview && status) status.innerHTML = '<span class="pending">Preview: this form is not connected yet, so nothing is sent.</span>';
       else if (!preview) {
         // Never show an unconnected form on the live site — point people to email instead.
-        form.outerHTML = `<p class="lede" style="max-width:100%;">Email <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a> and we'll be in touch.</p>`;
+        form.outerHTML = `<p class="lede" style="max-width:100%;">Email <a href="mailto:${esc(mainEmail)}">${esc(mainEmail)}</a> and we'll be in touch.</p>`;
         return;
       }
     }
@@ -237,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.hidden = true;
         if (success) { success.classList.add('show'); success.focus(); }
       } catch (err) {
-        if (status) status.textContent = `Something went wrong. Please try again or email ${contact.email}.`;
+        if (status) status.textContent = `Something went wrong. Please try again or email ${mainEmail}.`;
         btn.disabled = false;
       }
     });

@@ -7,7 +7,7 @@
 <meta name="description" content="Kash Kids financial literacy programs for elementary, middle, and high school students, plus family engagement and Money Makers in Training.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2300B368%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>%24</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,8 +29,9 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
-      <a data-link="prindleHouse" class="nav-shop">🛍️ Shop</a>
-      <a href="donate.html" class="btn btn-primary btn-sm">Donate</a>
+      <a href="index.html#calendar" class="nav-shop" aria-label="Event calendar">📅 Calendar</a>
+      <a data-link="prindleHouse" class="nav-shop" aria-label="Bookstore at Prindle House (opens in a new tab)">📚 Bookstore</a>
+      <a href="donate.html#give" class="btn btn-primary btn-sm">Donate</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
   </div>
@@ -43,9 +44,10 @@
   <a href="resources.html">Stories &amp; Resources</a>
   <a href="contact.html">Contact</a>
   <a href="lesson.html">Try a Lesson</a>
+  <a href="index.html#calendar">📅 Event Calendar</a>
   <div class="header-cta">
     <a data-link="prindleHouse" class="btn btn-ghost">Shop at Prindle House</a>
-    <a href="donate.html" class="btn btn-primary">Donate</a>
+    <a href="donate.html#give" class="btn btn-primary">Donate</a>
   </div>
 </nav>
 
@@ -77,22 +79,21 @@
           <b>Try a sample:</b> <a href="lesson.html" style="text-decoration:underline;">Needs, Wants, and a Money Plan</a>, a five-minute interactive lesson for grades 2–5.
         </div>
       </div>
-      <div style="display:grid;gap:16px;">
+      <div style="display:grid;gap:16px;" id="books">
         <div class="card book-card">
-          <div class="book-cover" aria-hidden="true">🪙</div>
-          <div>
-            <h3>Tiny Penny, Mighty Nickel</h3>
-            <p>Children's book</p>
-          </div>
-        </div>
-        <div class="card book-card">
-          <div class="book-cover" aria-hidden="true" style="background:linear-gradient(135deg,var(--green-600),var(--green-400));">❓</div>
+          <div class="book-cover has-img"><img src="assets/books/where-is-my-money.webp" width="500" height="500" loading="lazy" alt="Cover of Where Is My Money? by Twyla Prindle, illustrated by Randy Jennings: Little Twyla sits beside a broken piggy bank while a puppy and another girl look on"></div>
           <div>
             <h3>Where Is My Money?</h3>
-            <p>Children's book</p>
+            <p>Little Twyla throws a fit when she can’t find her money. Her parents remind her she spent it all on toys and candy, then show her how to track what she earns and spends.</p>
           </div>
         </div>
-        <span class="pending">Needs: approved book cover images</span>
+        <div class="card book-card">
+          <div class="book-cover has-img"><img src="assets/books/why-did-i-get-this-credit-card.webp" width="600" height="907" loading="lazy" alt="Cover of Why Did I Get This Credit Card? by Twyla Prindle, illustrated by Randy Jennings: Little Twyla and friends carry shopping bags, pizza and a credit card"></div>
+          <div>
+            <h3>Why Did I Get This Credit Card?</h3>
+            <p>Little Twyla is back! This time, she learns how credit works, how “easy” spending can lead to debt, and what it takes to pay it off and stay debt-free.</p>
+          </div>
+        </div>
         <a data-link="prindleHouse" class="btn btn-gold">Shop at Prindle House</a>
         <p style="font-size:.88rem;color:var(--ink-soft);margin:0;">Explore financial literacy books and learning materials from Prindle House Publishing, founded by Kash Kids founder Twyla Prindle. Purchases are processed by Prindle House; donations remain through Kash Kids.</p>
       </div>
@@ -109,7 +110,6 @@
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 30–90 minute modules on focused topics</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Entrepreneurship and workforce readiness experiences where available</li>
         </ul>
-        <span class="pending">Needs approval: confirm ongoing vs. module offerings match what you deliver today</span>
       </div>
       <div class="split-art"><img src="assets/photos/classroom-lesson.webp" alt="Students raising their hands during a Kash Kids lesson"></div>
     </div>
@@ -133,9 +133,9 @@
 
     <!-- MMIT -->
     <div class="program-block reveal" id="mmit">
-      <div class="cta-banner" style="background:linear-gradient(120deg,#a06d00,var(--gold-500));">
+      <div class="cta-banner" style="background:linear-gradient(120deg,var(--green-400),var(--green-500));">
         <div>
-          <span class="eyebrow on-dark" style="color:#fff;">Money Makers in Training</span>
+          <span class="eyebrow" style="background:rgba(11,63,112,.12);color:var(--navy-900);">Money Makers in Training</span>
           <h2 style="color:var(--navy-900);">Hands-on experiences that connect money to work and life</h2>
           <p style="color:var(--navy-900);">Money Makers in Training connects financial learning with hands-on experiences and community participation.</p>
         </div>
@@ -261,7 +261,7 @@
         <h4>Get Involved</h4>
         <ul class="footer-links">
           <li><a href="programs.html#request">Bring Kash Kids to Your School</a></li>
-          <li><a href="donate.html">Donate</a></li>
+          <li><a href="donate.html#give">Donate</a></li>
           <li><a href="get-involved.html">Partner or Volunteer</a></li>
           <li><a data-link="prindleHouse">Shop at Prindle House</a></li>
         </ul>

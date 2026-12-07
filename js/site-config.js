@@ -8,27 +8,30 @@
    - Leave a value as '' (empty) until it is approved. Empty links are hidden
      on the live site, so nothing ever points nowhere.
    - Keep the quotes and commas exactly as shown.
-   - Set `preview: false` only when Twyla has approved the site for launch.
-     While `preview` is true, yellow "Needs approval" notes are shown.
+   - Set `preview: false` once the approved copy and live links are ready.
+     This removes the preview notes and routes unconnected forms to email.
    ========================================================================== */
 
 window.KK = {
-  preview: true,
+   preview: false,
 
   /* Public links (paste the full https:// address) */
   links: {
-    prindleHouse: 'https://prindlehouse.com/books/',  // Prindle House storefront (no financial literacy collection page exists yet — swap in when it does)
+    prindleHouse: 'https://prindlehouse.com/financial-literacy/',  // Prindle House Financial Literacy collection
     zeffy: 'https://www.zeffy.com/en-US/donation-form/sponsor-a-child-change-a-life-4',  // Zeffy public donation form link
     zeffyEmbed: 'https://www.zeffy.com/embed/donation-form/sponsor-a-child-change-a-life-4',  // Zeffy embed link (shows the form on the Donate page)
     sponsorshipSheet: 'https://form.jotform.com/262508545876065',  // Money Makers in Training Business Partner Interest Form (Jotform)
-    googleReviews: '',     // Google business profile reviews page
+    partnershipForm: 'https://form.jotform.com/262508545876065',  // "Talk With Us About Partnering" on Get Involved (same Business Partner Interest Form)
+    bondingBooklet: 'assets/flyers/kash-kids-bonding-activities-booklet.pdf',  // "Financial Literacy for Business: Bonding Activities" booklet (employee volunteer kits), from Twyla
+    kitBuildingVideo: '',  // YouTube link for "Watch a kit-building event" on Get Involved. Twyla is sending it; hidden until filled in.
+    googleReviews: 'https://ph.search.yahoo.com/search?fr=mcafee&type=E210PH1641G91998&p=kash+kids',     // Google business profile / review link shared by Twyla
   },
 
   /* Where form submissions go (e.g. a Formspree endpoint).
      Until set, forms show a preview notice and do not submit. */
   forms: {
     schoolInquiry: '',
-    mmitRegistration: '',
+    mmitRegistration: 'https://form.jotform.com/262875332700052',
     contact: '',
   },
 
@@ -40,15 +43,17 @@ window.KK = {
   /* Contact details. Inquiries and registrations go to info@kashkids.org —
      use it when setting up the form endpoints above. */
   contact: {
-    email: 'twyla@kashkids.org',
+    // Shown on every page. The first address is also used when a form isn't connected.
+    email: 'info@kashkids.org',
     phone: '(866) 877-4635',  // approved public phone number
     location: 'Jacksonville, Florida',
+    address: '4720 Salisbury Drive, Jacksonville, FL 32256',  // Mailing address on the Contact page (from Twyla, Dec 2026)
     serviceArea: '',       // e.g. 'Schools and community organizations in Northeast Florida'
   },
 
   /* Social accounts — only filled-in accounts show an icon */
   social: {
-    facebook: 'https://www.facebook.com/ckashkids',
+    facebook: 'https://web.facebook.com/ckashkids',
     instagram: 'https://www.instagram.com/kashkidss/',
     linkedin: '',          // Twyla sent the page title only — paste the company page URL
     x: 'https://x.com/kashkidsuaoc',
@@ -58,8 +63,8 @@ window.KK = {
 
   /* YouTube links for videos (any normal YouTube URL works) */
   videos: {
-    about: '',             // About Kash Kids
-    family: '',            // Family engagement
+    about: 'https://www.youtube.com/watch?v=hORioNvr4xg',             // About Kash Kids
+    family: 'https://www.youtube.com/playlist?list=PLawp7ZTnz8vk',            // Family engagement
     mmit: 'https://youtube.com/shorts/wmWieg26gEk',  // Money Makers in Training
   },
 
@@ -68,13 +73,19 @@ window.KK = {
              'interest' → shows Join the Interest List (no sessions needed)  */
   mmit: {
     status: 'open',
+    // Optional `name` on a session (e.g. name: 'Session 1') shows that name in the
+    // "Preferred session" dropdown instead of the date. Twyla is sending the names.
     // From the Bridgepoint CD / Kash Kids flyer (Drive folder). Field trip
     // coordinated with DCPS and home schools. Add time, location, grades,
     // capacity and spotsLeft once confirmed.
     sessions: [
+      // Dates from Twyla (Nov 2026). Past dates drop off automatically.
       { id: '2026-12-01', date: '2026-12-01' },
+      { id: '2026-12-04', date: '2026-12-04' },
+      { id: '2026-12-14', date: '2026-12-14' },
       { id: '2026-12-15', date: '2026-12-15' },
       { id: '2026-12-16', date: '2026-12-16' },
+      { id: '2026-12-17', date: '2026-12-17' },
       // { id: 'spring-1', date: '2027-03-06', time: '9:00 AM – 12:00 PM',
       //   location: '1Bridge Connect, Jacksonville', grades: '6–12',
       //   capacity: 120, spotsLeft: 120 },
@@ -84,6 +95,12 @@ window.KK = {
   /* Events. Past events move to "Past events" automatically after their date.
      To remove one completely, delete its { ... } block. */
   events: [
+    { date: '2026-12-16', title: 'Table Talk Luncheon at Sandalwood High School', type: 'Money Makers in Training',
+      location: 'Sandalwood High School', time: '10:00 – 11:00 AM', link: 'money-makers.html#sessions' },
+    { date: '2026-12-19', title: "Book Signing at St. John's Knit Store", type: 'Book Signing',
+      location: "St. John's Knit Store, 2700 State Road 16, Suite 902, St. Augustine, FL 32092", time: '11:00 AM – 4:00 PM', link: 'programs.html#books' },
+    { date: '2026-12-17', title: 'Table Talk Luncheon at Sandalwood High School', type: 'Money Makers in Training',
+      location: 'Sandalwood High School', time: '10:00 – 11:00 AM', link: 'money-makers.html#sessions' },
     // { date: '2026-11-08', title: 'Family Money Night', type: 'Family',
     //   location: 'Jacksonville, FL', time: '6:00 PM', link: '' },
   ],

@@ -7,7 +7,7 @@
 <meta name="description" content="Money Makers in Training connects financial learning with hands-on experiences and community participation. Register your school, sponsor, or volunteer.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2300B368%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>%24</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,8 +29,9 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
-      <a data-link="prindleHouse" class="nav-shop">🛍️ Shop</a>
-      <a href="donate.html" class="btn btn-primary btn-sm">Donate</a>
+      <a href="index.html#calendar" class="nav-shop" aria-label="Event calendar">📅 Calendar</a>
+      <a data-link="prindleHouse" class="nav-shop" aria-label="Bookstore at Prindle House (opens in a new tab)">📚 Bookstore</a>
+      <a href="donate.html#give" class="btn btn-primary btn-sm">Donate</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
   </div>
@@ -43,9 +44,10 @@
   <a href="resources.html">Stories &amp; Resources</a>
   <a href="contact.html">Contact</a>
   <a href="lesson.html">Try a Lesson</a>
+  <a href="index.html#calendar">📅 Event Calendar</a>
   <div class="header-cta">
     <a data-link="prindleHouse" class="btn btn-ghost">Shop at Prindle House</a>
-    <a href="donate.html" class="btn btn-primary">Donate</a>
+    <a href="donate.html#give" class="btn btn-primary">Donate</a>
   </div>
 </nav>
 
@@ -90,7 +92,7 @@
 </section>
 
 <!-- Event details -->
-<section class="section-pad" style="background:var(--paper-soft)">
+<section class="section-pad" id="sessions" style="background:var(--paper-soft)">
   <div class="container">
     <div class="split reveal" style="align-items:start;">
       <div>
@@ -104,13 +106,12 @@
               <img src="assets/flyers/mmit-december-2026.webp" loading="lazy" width="1080" height="1080"
                 alt="Money Makers in Training flyer. This field trip is coordinated with DCPS and home schools. Provides financial literacy, an introduction to entrepreneurship, and hands-on work stations. Tuesday, December 1, 2026; Tuesday, December 15, 2026; Wednesday, December 16, 2026. We're looking for sponsors: help invest in the next generation of leaders and changemakers. Presented by Bridgepoint CD and Kash Kids. More information at bridgepointcd.org or (904) 683-6958.">
             </a>
-            <figcaption>December 2026 event flyer · <a href="assets/flyers/mmit-december-2026.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+            <figcaption>December 2026 event flyer. More dates have been added since it was printed; the session list above is current. ·<a href="assets/flyers/mmit-december-2026.webp" target="_blank" rel="noopener">View full size</a></figcaption>
           </figure>
         </div>
         <div data-mmit-closed>
           <p class="lede">New sessions are being scheduled. Join the interest list and we'll reach out when dates, location, and grade levels are confirmed.</p>
         </div>
-        <span class="pending">Needs approval: time, location, grade levels, and capacity for each date</span>
       </div>
       <div data-video-block>
         <div class="video" data-video="mmit" data-title="Money Makers in Training"></div>
@@ -135,7 +136,6 @@
       <div class="photo-card"><img src="assets/photos/mmit-students-2.webp" loading="lazy" width="1200" height="900" alt="Three students in white caps, two wearing red ties, smiling with volunteers at a Money Makers in Training work station"></div>
       <div class="photo-card"><img src="assets/photos/mmit-volunteers.webp" loading="lazy" width="1200" height="900" alt="Volunteers and community partners who helped run Money Makers in Training"></div>
     </div>
-    <p class="text-center"><span class="pending">Needs approval: confirm photo permissions for students shown</span></p>
   </div>
 </section>
 
@@ -226,7 +226,7 @@
         <h4>Get Involved</h4>
         <ul class="footer-links">
           <li><a href="programs.html#request">Bring Kash Kids to Your School</a></li>
-          <li><a href="donate.html">Donate</a></li>
+          <li><a href="donate.html#give">Donate</a></li>
           <li><a href="get-involved.html">Partner or Volunteer</a></li>
           <li><a data-link="prindleHouse">Shop at Prindle House</a></li>
         </ul>

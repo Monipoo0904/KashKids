@@ -7,7 +7,7 @@
 <meta name="description" content="Help more students build money skills. Give to Kash Kids once or monthly.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2300B368%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>%24</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,8 +29,9 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
-      <a data-link="prindleHouse" class="nav-shop">🛍️ Shop</a>
-      <a href="donate.html" class="btn btn-primary btn-sm">Donate</a>
+      <a href="index.html#calendar" class="nav-shop" aria-label="Event calendar">📅 Calendar</a>
+      <a data-link="prindleHouse" class="nav-shop" aria-label="Bookstore at Prindle House (opens in a new tab)">📚 Bookstore</a>
+      <a href="donate.html#give" class="btn btn-primary btn-sm">Donate</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
   </div>
@@ -43,9 +44,10 @@
   <a href="resources.html">Stories &amp; Resources</a>
   <a href="contact.html">Contact</a>
   <a href="lesson.html">Try a Lesson</a>
+  <a href="index.html#calendar">📅 Event Calendar</a>
   <div class="header-cta">
     <a data-link="prindleHouse" class="btn btn-ghost">Shop at Prindle House</a>
-    <a href="donate.html" class="btn btn-primary">Donate</a>
+    <a href="donate.html#give" class="btn btn-primary">Donate</a>
   </div>
 </nav>
 
@@ -58,18 +60,17 @@
     <h1>Help more students build money skills</h1>
     <p class="lede">Your gift helps expand financial education through classroom instruction, books, materials, student incentives, and hands-on experiences. Additional support helps us reach classrooms requesting Kash Kids.</p>
     <div class="hero-actions" style="justify-content:center;">
-      <a data-link="zeffy" class="btn btn-gold btn-lg">Give Monthly or Once</a>
+      <a href="#give" class="btn btn-gold btn-lg">Give Monthly or Once</a>
     </div>
   </div>
 </section>
 
-<section class="section-pad">
+<section class="section-pad" id="give">
   <div class="container" style="max-width:860px;">
     <div class="section-head reveal" style="margin-bottom:32px;">
       <span class="eyebrow">Give securely with Zeffy</span>
       <h2>Choose a monthly or one-time gift</h2>
       <p class="lede center-col">Donations are processed securely by Zeffy, and you'll receive a receipt by email.</p>
-      <span class="pending">Needs check: confirm monthly and one-time options and the receipt email using Zeffy's test process</span>
     </div>
     <div class="zeffy-embed reveal" data-zeffy></div>
   </div>
@@ -81,7 +82,7 @@
       <div class="card">
         <div class="icon-badge">🏢</div>
         <h3>Sponsor as a business</h3>
-        <p>Corporate sponsorship, kit-building events, speakers, career days, tabletop lunches, and in-kind support.</p>
+        <p>Corporate sponsorship, kit-building events, speakers, career days, Table Talk lunches, and in-kind support.</p>
         <a href="get-involved.html" class="btn btn-ghost btn-sm" style="margin-top:14px;">Ways to Get Involved</a>
       </div>
       <div class="card c-gold">
@@ -124,7 +125,7 @@
         <h4>Get Involved</h4>
         <ul class="footer-links">
           <li><a href="programs.html#request">Bring Kash Kids to Your School</a></li>
-          <li><a href="donate.html">Donate</a></li>
+          <li><a href="donate.html#give">Donate</a></li>
           <li><a href="get-involved.html">Partner or Volunteer</a></li>
           <li><a data-link="prindleHouse">Shop at Prindle House</a></li>
         </ul>
