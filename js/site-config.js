@@ -76,18 +76,18 @@ window.KK = {
     // Optional `name` on a session (e.g. name: 'Session 1') shows that name in the
     // "Preferred session" dropdown instead of the date. Twyla is sending the names.
     // From the Bridgepoint CD / Kash Kids flyer (Drive folder). Field trip
-    // coordinated with DCPS and home schools. Add time, location, grades,
-    // capacity and spotsLeft once confirmed.
+    // coordinated with DCPS and home schools. Location confirmed Nov 19, 2026
+    // (1Bridge Connect). Add time, grades, capacity and spotsLeft once confirmed.
     sessions: [
       // Dates from Twyla (Nov 2026). Past dates drop off automatically.
-      { id: '2026-12-01', date: '2026-12-01' },
-      { id: '2026-12-04', date: '2026-12-04' },
-      { id: '2026-12-14', date: '2026-12-14' },
-      { id: '2026-12-15', date: '2026-12-15' },
-      { id: '2026-12-16', date: '2026-12-16' },
-      { id: '2026-12-17', date: '2026-12-17' },
+      { id: '2026-12-01', date: '2026-12-01', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
+      { id: '2026-12-04', date: '2026-12-04', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
+      { id: '2026-12-14', date: '2026-12-14', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
+      { id: '2026-12-15', date: '2026-12-15', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
+      { id: '2026-12-16', date: '2026-12-16', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
+      { id: '2026-12-17', date: '2026-12-17', location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202' },
       // { id: 'spring-1', date: '2027-03-06', time: '9:00 AM – 12:00 PM',
-      //   location: '1Bridge Connect, Jacksonville', grades: '6–12',
+      //   location: '1Bridge Connect, 25 East Beaver Street, Jacksonville, FL 32202', grades: '6–12',
       //   capacity: 120, spotsLeft: 120 },
     ],
   },
