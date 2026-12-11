@@ -40,11 +40,11 @@ window.KK = {
     formAction: 'https://app.kit.com/forms/3633824/subscriptions',  // Kit form 3633824 (kashkids.kit.com/5d3371a385)
   },
 
-  /* Contact details. Inquiries and registrations go to info@kashkids.org —
+  /* Contact details. Inquiries and registrations go to info@kashkids.com —
      use it when setting up the form endpoints above. */
   contact: {
     // Shown on every page. The first address is also used when a form isn't connected.
-    email: 'info@kashkids.org',
+    email: 'info@kashkids.com',
     phone: '(866) 877-4635',  // approved public phone number
     location: 'Jacksonville, Florida',
     address: '4720 Salisbury Drive, Jacksonville, FL 32256',  // Mailing address on the Contact page (from Twyla, Dec 2026)
