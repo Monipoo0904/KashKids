@@ -110,6 +110,23 @@ window.KK = {
   reviews: [
     // { quote: '…exact excerpt…', name: 'Reviewer name as shown on Google',
     //   link: 'https://g.page/…', rating: 5 },
+    // Each quote is a word-for-word run of sentences from the reviewer's 5-star
+    // Google review. All link to the Kash Kids Google listing.
+    { quote: "Twyla and her team at Kash Kids are the absolute BEST! I have tapped into her financial expertise for several events I've hosted and she far exceeded my expectations with her wealth of knowledge and practical approach.",
+      name: 'Lady Tonya Jones', rating: 5,
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+    { quote: "Working with Kash Kids has been an exceptional experience for my young daughter.",
+      name: 'Lee Lo', rating: 5,
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+    { quote: "Her programs, the delivery and the way she keeps students excited and engaged is second to none. Money Management is a skill we so need to teach more and prepare our children better, starting at home.",
+      name: 'Natalie Sheppard', rating: 5,
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+    { quote: "The focus is on financial literacy improvement and it is demonstrated in a FUN way. You have to meet the mascot, Little Twyla!",
+      name: 'Something Extra Enterprises LLC', rating: 5,
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+    { quote: "I've witnessed students become empowered by the knowledge she has shared with them. Money will always be a subject of conversation for students as they grow older, so it's so awesome that there's an entity like Kash Kids who's there preparing our future generation of leaders with the financial lesson to be successful in life!!",
+      name: 'Cornbread Series', rating: 5,
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
   ],
 
   /* Parent and family resources — each item needs its own real link */
