@@ -48,7 +48,7 @@ window.KK = {
     email: 'info@kashkids.com',
     phone: '(866) 877-4635',  // approved public phone number
     location: 'Jacksonville, Florida',
-    address: '4720 Salisbury Drive, Jacksonville, FL 32256',  // Mailing address on the Contact page (from Twyla, Dec 2026)
+    address: '4720 Salisbury Road, Jacksonville, FL 32256',  // Mailing address on the Contact page (Road, confirmed Dec 2026)
     serviceArea: '',       // e.g. 'Schools and community organizations in Northeast Florida'
   },
 
