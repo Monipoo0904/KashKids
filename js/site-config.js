@@ -23,7 +23,8 @@ window.KK = {
     sponsorshipSheet: 'https://form.jotform.com/262508545876065',  // Money Makers in Training Business Partner Interest Form (Jotform)
     partnershipForm: 'https://form.jotform.com/262508545876065',  // "Talk With Us About Partnering" on Get Involved (same Business Partner Interest Form)
     bondingBooklet: 'assets/flyers/kash-kids-bonding-activities-booklet.pdf',  // "Financial Literacy for Business: Bonding Activities" booklet (employee volunteer kits), from Twyla
-    kitBuildingVideo: '',  // YouTube link for "Watch a kit-building event" on Get Involved. Twyla is sending it; hidden until filled in.
+    kitBuildingVideo: 'https://www.youtube.com/playlist?list=PLFkHx7_Zd33A',  // "Watch a kit-building event" on Get Involved (YouTube playlist from Twyla)
+    volunteerForm: 'https://form.jotform.com/261587562901059',  // "Volunteer With Kash Kids" Jotform, used by the Volunteer buttons
     googleReviews: 'https://ph.search.yahoo.com/search?fr=mcafee&type=E210PH1641G91998&p=kash+kids',     // Google business profile / review link shared by Twyla
   },
 
