@@ -25,7 +25,7 @@ window.KK = {
     bondingBooklet: 'assets/flyers/kash-kids-bonding-activities-booklet.pdf',  // "Financial Literacy for Business: Bonding Activities" booklet (employee volunteer kits), from Twyla
     kitBuildingVideo: 'https://www.youtube.com/playlist?list=PLFkHx7_Zd33A',  // "Watch a kit-building event" on Get Involved (YouTube playlist from Twyla)
     volunteerForm: 'https://form.jotform.com/261587562901059',  // "Volunteer With Kash Kids" Jotform, used by the Volunteer buttons
-    googleReviews: 'https://ph.search.yahoo.com/search?fr=mcafee&type=E210PH1641G91998&p=kash+kids',     // Google business profile / review link shared by Twyla
+    googleReviews: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj',  // Kash Kids Google listing
   },
 
   /* Where form submissions go (e.g. a Formspree endpoint).
@@ -115,19 +115,19 @@ window.KK = {
     // Google review. All link to the Kash Kids Google listing.
     { quote: "Twyla and her team at Kash Kids are the absolute BEST! I have tapped into her financial expertise for several events I've hosted and she far exceeded my expectations with her wealth of knowledge and practical approach.",
       name: 'Lady Tonya Jones', rating: 5,
-      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj' },
     { quote: "Working with Kash Kids has been an exceptional experience for my young daughter.",
       name: 'Lee Lo', rating: 5,
-      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj' },
     { quote: "Her programs, the delivery and the way she keeps students excited and engaged is second to none. Money Management is a skill we so need to teach more and prepare our children better, starting at home.",
       name: 'Natalie Sheppard', rating: 5,
-      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj' },
     { quote: "The focus is on financial literacy improvement and it is demonstrated in a FUN way. You have to meet the mascot, Little Twyla!",
       name: 'Something Extra Enterprises LLC', rating: 5,
-      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj' },
     { quote: "I've witnessed students become empowered by the knowledge she has shared with them. Money will always be a subject of conversation for students as they grow older, so it's so awesome that there's an entity like Kash Kids who's there preparing our future generation of leaders with the financial lesson to be successful in life!!",
       name: 'Cornbread Series', rating: 5,
-      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z' },
+      link: 'https://www.google.com/maps/place/Kash+Kids/@30.2453142,-81.5890754,17z/data=!4m6!3m5!1s0x88e5b519de4a5449:0x710be0657a59d6fb!8m2!3d30.2453142!4d-81.5890754!16s%2Fg%2F11hz0khpmj' },
   ],
 
   /* Parent and family resources — each item needs its own real link */
